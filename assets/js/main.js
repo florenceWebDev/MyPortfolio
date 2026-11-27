@@ -43,7 +43,7 @@
   }
   var navLinks = Array.from(document.querySelectorAll('.nav__link'));
   var navSections = Array.from(document.querySelectorAll('main section[id]')).filter(function (section) {
-    return navLinks.some(function (link) { return link.getAttribute('href') === '#' + section.id; });
+    return section.id === 'home' || navLinks.some(function (link) { return link.getAttribute('href') === '#' + section.id; });
   });
   var sectionFrame = null;
   function updateActiveSection() {
