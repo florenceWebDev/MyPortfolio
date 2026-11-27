@@ -34,15 +34,15 @@ LINKS = [
 SUMMARY = ('Full stack developer with 3+ years of professional experience building PHP and Laravel applications, '
            'WordPress websites, and internal business systems. Designed and developed Yvander’s Nature Hills, '
            'a Next.js application with a Supabase database and guest booking and staff administration interfaces. '
-           'Experience includes business workflows, APIs, and AI agents and automation, with supporting skills in SEO and analytics.')
+           'Experience includes business workflows, APIs, AI agents, and automation, with supporting skills in SEO and analytics.')
 SKILLS = [
-    ('Frontend', 'Next.js, React, JavaScript, HTML, CSS, Tailwind CSS, Bootstrap, responsive UI'),
-    ('Backend and data', 'PHP, Laravel, Supabase, MySQL, PostgreSQL, REST APIs, webhooks'),
-    ('WordPress', 'Elementor Pro, WooCommerce, theme and plugin customization'),
-    ('AI and automation', 'Claude, Codex, AI agents, AI-assisted workflows, Make.com, n8n, Zapier, HighLevel'),
-    ('SEO', 'Technical SEO, on-page optimization, keyword research, SEO audits, local SEO'),
-    ('SEO tools', 'Google Analytics 4, Google Search Console, Google Tag Manager\nYoast SEO, Rank Math, Ahrefs, Semrush'),
-    ('Delivery', 'Git, GitHub, Netlify, Linux, cPanel, Figma, production troubleshooting'),
+    ('Frontend', 'Next.js, React, JavaScript, HTML, CSS, Tailwind CSS, Bootstrap, Responsive UI'),
+    ('Backend and Data', 'PHP, Laravel, Supabase, MySQL, PostgreSQL, REST APIs, Webhooks'),
+    ('WordPress', 'Elementor Pro, WooCommerce, Theme and Plugin Customization'),
+    ('AI and Automation', 'Claude, Codex, AI Agents, AI-Assisted Workflows, Make.com, n8n, Zapier, HighLevel'),
+    ('SEO', 'Technical SEO, On-Page Optimization, Keyword Research, SEO Audits, Local SEO'),
+    ('SEO Tools', 'Google Analytics 4, Google Search Console, Google Tag Manager\nYoast SEO, Rank Math, Ahrefs, Semrush'),
+    ('Delivery', 'Git, GitHub, Netlify, Linux, cPanel, Figma, Production Troubleshooting'),
 ]
 EXPERIENCE = [
     ('Full Stack Developer', 'Golden Pencil', 'Nov 2024 - Present', 'Quezon City / Remote', [
