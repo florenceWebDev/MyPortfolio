@@ -25,7 +25,7 @@
       ]
     },
     'client-attachments': {
-      title: 'Automatically Process Client Attachments', category: 'AI Workflow', caseNumber: 'Case 01',
+      title: 'Automatically Process Client Attachments', category: 'AI Workflow',
       heading: 'From attachment to organized record',
       description: 'A workflow example for organizing incoming files, extracting key details, and routing them to the right place.',
       solution: 'Make.com connects the incoming file, Gemini-based extraction, Google Drive storage, and a Google Sheets record. The portfolio shows the workflow, not a verified time-savings measurement.',
@@ -33,21 +33,21 @@
       tools: ['Make.com', 'Gemini AI', 'Google Drive', 'Google Sheets'], image: 'assets/img/automation-case-01.png'
     },
     'lead-follow-up': {
-      title: 'Automatically Qualify and Follow Up With Leads', category: 'Lead Automation', caseNumber: 'Case 02',
+      title: 'Automatically Qualify and Follow Up With Leads', category: 'Lead Automation',
       description: 'Capture and qualify incoming leads automatically, then trigger personalized follow-up sequences based on their responses and behavior.',
       solution: 'The workflow connects lead capture, qualification signals, and follow-up actions so promising enquiries can progress without manual handoffs.',
       capabilities: ['Automated lead capture', 'Instant lead routing', 'Personalized follow-up sequences', 'Enriched CRM data'],
       tools: ['Zapier', 'Webhooks', 'Gmail'], image: 'assets/img/automation-case-02.png'
     },
     'content-repurposing': {
-      title: 'Turn One Piece of Content Into Multiple Posts', category: 'Content Automation', caseNumber: 'Case 03',
+      title: 'Turn One Piece of Content Into Multiple Posts', category: 'Content Automation',
       description: 'Extract highlights from long-form content, rewrite copies for different formats, and prepare multi-channel posts automatically with AI.',
       solution: 'The workflow turns a single source into channel-ready content while preserving a consistent publishing rhythm across formats.',
       capabilities: ['Highlight extraction', 'AI-assisted copywriting', 'Multi-format preparation', 'Consistent post scheduling'],
       tools: ['Zapier', 'ChatGPT', 'AssemblyAI', 'Google Sheets'], image: 'assets/img/automation-case-03.png'
     },
     'ai-support-assistant': {
-      title: 'AI Customer Support Assistant', category: 'Conversational AI', caseNumber: 'Case 04',
+      title: 'AI Customer Support Assistant', category: 'Conversational AI',
       description: 'An assistant workflow for routine questions, context-aware replies, and routing cases that need a person.',
       solution: 'The example connects n8n, OpenAI, webhooks, and Airtable to handle routine exchanges and hand off more complex cases.',
       capabilities: ['Routine questions', 'Context-aware responses', 'Complex-case routing', 'System handoffs'],
@@ -187,7 +187,7 @@
   function gallery() {
     var images = project.images || [[project.image, project.title + ' project visual']];
     return images.map(function (image, index) {
-      return '<button class="case-study__gallery-item" type="button" data-gallery-index="' + index + '" aria-label="Open image: ' + image[1] + '"><img src="' + asset(image[0]) + '" alt="' + image[1] + '" loading="' + (index ? 'lazy' : 'eager') + '"><span>' + image[1] + '</span></button>';
+      return '<button class="project-detail__gallery-item" type="button" data-gallery-index="' + index + '" aria-label="Open image: ' + image[1] + '"><img src="' + asset(image[0]) + '" alt="' + image[1] + '" loading="' + (index ? 'lazy' : 'eager') + '"><span>' + image[1] + '</span></button>';
     }).join('');
   }
 
@@ -199,19 +199,19 @@
     '<div class="nav__menu" id="nav-menu"><ul class="nav__list"><li><a href="../index.html#about" class="nav__link">About</a></li><li><a href="../index.html#services" class="nav__link">Services</a></li><li><a href="../index.html#work" class="nav__link active-link">Work</a></li><li><a href="../index.html#contact" class="nav__link">Contact</a></li></ul></div>',
     '<a href="../index.html#contact" class="btn btn--outline nav__cta">Let’s talk</a><button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu"><i aria-hidden="true" class="bx bx-menu"></i></button>',
     '</nav></header>',
-    '<main class="case-study" id="project-main">',
-    '<section class="case-study__hero section"><div class="container">',
-    '<a class="case-study__back" href="../index.html#work"><i aria-hidden="true" class="bx bx-arrow-back"></i> All projects</a>',
-    '<div class="case-study__hero-grid"><div><span class="section__label">' + project.category + (project.caseNumber ? ' · ' + project.caseNumber : '') + '</span><h1 class="case-study__title">' + project.title + '</h1><p class="case-study__lead">' + project.description + '</p><div class="work__card-chips">' + chips(project.tools) + '</div><div class="case-study__hero-actions">' + (project.live ? '<a class="btn btn--primary" href="' + project.live + '" target="_blank" rel="noopener">' + (project.liveLabel || 'Visit live site') + ' <i aria-hidden="true" class="bx bx-link-external"></i></a>' : '<span class="work__card-internal"><i aria-hidden="true" class="bx bx-lock-alt"></i> Internal system</span>') + '</div></div>',
-    '<div class="case-study__hero-visual"><img src="' + asset((project.images || [[project.image]])[project.images ? (project.featuredImage !== undefined ? project.featuredImage : Math.min(2, project.images.length - 1)) : 0][0]) + '" alt="' + project.title + ' project preview" fetchpriority="high"></div></div></div></section>',
-    '<section class="case-study__details section"><div class="container case-study__details-grid">',
+    '<main class="project-detail" id="project-main">',
+    '<section class="project-detail__hero section"><div class="container">',
+    '<a class="project-detail__back" href="../index.html#work"><i aria-hidden="true" class="bx bx-arrow-back"></i> All projects</a>',
+    '<div class="project-detail__hero-grid"><div><span class="section__label">' + project.category + '</span><h1 class="project-detail__title">' + project.title + '</h1><p class="project-detail__lead">' + project.description + '</p><div class="work__card-chips">' + chips(project.tools) + '</div><div class="project-detail__hero-actions">' + (project.live ? '<a class="btn btn--primary" href="' + project.live + '" target="_blank" rel="noopener">' + (project.liveLabel || 'Visit live site') + ' <i aria-hidden="true" class="bx bx-link-external"></i></a>' : '<span class="work__card-internal"><i aria-hidden="true" class="bx bx-lock-alt"></i> Internal system</span>') + '</div></div>',
+    '<div class="project-detail__hero-visual"><img src="' + asset((project.images || [[project.image]])[project.images ? (project.featuredImage !== undefined ? project.featuredImage : Math.min(2, project.images.length - 1)) : 0][0]) + '" alt="' + project.title + ' project preview" fetchpriority="high"></div></div></div></section>',
+    '<section class="project-detail__details section"><div class="container project-detail__details-grid">',
     '<div><span class="section__label">THE PROJECT</span><h2 class="section__title">' + (project.heading || 'Project scope and implementation') + '</h2></div>',
-    '<div class="case-study__narrative"><div><h2>' + (project.contribution ? 'What I built' : 'Project scope') + '</h2><p>' + (project.contribution || project.description) + '</p></div><div><h2>How it works</h2><p>' + project.solution + '</p></div></div>',
+    '<div class="project-detail__narrative"><div><h2>' + (project.contribution ? 'What I built' : 'Project scope') + '</h2><p>' + (project.contribution || project.description) + '</p></div><div><h2>How it works</h2><p>' + project.solution + '</p></div></div>',
     '</div></section>',
-    '<section class="case-study__capabilities section"><div class="container"><span class="section__label">WHAT IT SUPPORTS</span><div class="case-study__capability-grid">' + project.capabilities.map(function (item) { return '<div class="case-study__capability"><h3>' + item + '</h3></div>'; }).join('') + '</div></div></section>',
-    project.groups ? '<section class="case-study__features section"><div class="container"><span class="section__label">INSIDE THE BUILD</span><h2 class="section__title">Designed for guests. Built for operations.</h2><div class="case-study__feature-grid">' + project.groups.map(function (group) { return '<article><h3>' + group.title + '</h3><p>' + group.text + '</p></article>'; }).join('') + '</div></div></section>' : '',
-    '<section class="case-study__showcase section"><div class="container"><span class="section__label">PROJECT VISUALS</span><h2 class="section__title">A closer look at the build.</h2><div class="case-study__gallery">' + gallery() + '</div></div></section>',
-    '<section class="case-study__cta section"><div class="container"><div><span class="section__label">WORK TOGETHER</span><h2>Have a role or a project in mind?</h2></div><a href="../index.html#contact" class="btn btn--primary">Let’s talk</a></div></section>',
+    '<section class="project-detail__capabilities section"><div class="container"><span class="section__label">WHAT IT SUPPORTS</span><div class="project-detail__capability-grid">' + project.capabilities.map(function (item) { return '<div class="project-detail__capability"><h3>' + item + '</h3></div>'; }).join('') + '</div></div></section>',
+    project.groups ? '<section class="project-detail__features section"><div class="container"><span class="section__label">INSIDE THE BUILD</span><h2 class="section__title">Designed for guests. Built for operations.</h2><div class="project-detail__feature-grid">' + project.groups.map(function (group) { return '<article><h3>' + group.title + '</h3><p>' + group.text + '</p></article>'; }).join('') + '</div></div></section>' : '',
+    '<section class="project-detail__showcase section"><div class="container"><span class="section__label">PROJECT VISUALS</span><h2 class="section__title">A closer look at the build.</h2><div class="project-detail__gallery">' + gallery() + '</div></div></section>',
+    '<section class="project-detail__cta section"><div class="container"><div><span class="section__label">WORK TOGETHER</span><h2>Have a role or a project in mind?</h2></div><a href="../index.html#contact" class="btn btn--primary">Let’s talk</a></div></section>',
     '</main>',
     '<footer class="footer"><div class="footer__bottom container"><span class="footer__copy">© 2026 Florence Gutierrez. All rights reserved.</span><a href="../index.html#work" class="footer__link">Back to work</a></div></footer>',
     '<div class="lightbox" id="lightbox" aria-hidden="true"><div class="lightbox__backdrop" id="lightbox-backdrop"></div><button class="lightbox__close" id="lightbox-close" aria-label="Close image viewer"><i aria-hidden="true" class="bx bx-x"></i></button><button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image"><i aria-hidden="true" class="bx bx-chevron-left"></i></button><div class="lightbox__content"><img class="lightbox__img" id="lightbox-img" alt=""><div class="lightbox__details"><span id="lightbox-caption"></span><span class="lightbox__counter" id="lightbox-counter"></span></div></div><button class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image"><i aria-hidden="true" class="bx bx-chevron-right"></i></button></div>'

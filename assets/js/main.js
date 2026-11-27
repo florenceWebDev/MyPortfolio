@@ -50,6 +50,25 @@
     document.querySelectorAll('section[id]').forEach(function (section) { sectionObserver.observe(section); });
   }
 
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var entranceObserver;
+  function observeEntrances() {
+    if (entranceObserver) entranceObserver.disconnect();
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
+    entranceObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('reveal-enter');
+        entranceObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.section__title, .services__card, .stack__group, .experience__item, .work__card').forEach(function (element) {
+      if (!element.classList.contains('reveal-enter')) entranceObserver.observe(element);
+    });
+  }
+  observeEntrances();
+  reducedMotion.addEventListener('change', observeEntrances);
+
   var routes = {
     'Yvander’s Nature Hills': 'yvanders-nature-hills',
     'Automatically Process Client Attachments': 'client-attachments',
@@ -109,8 +128,8 @@
     inertTargets.forEach(function (el, i) { el.inert = priorInert[i]; });
     if (opener && opener.isConnected) opener.focus();
   }
-  var galleryImages = document.querySelectorAll('.case-study__gallery-item img');
-  document.querySelectorAll('.case-study__gallery-item').forEach(function (item, i) {
+  var galleryImages = document.querySelectorAll('.project-detail__gallery-item img');
+  document.querySelectorAll('.project-detail__gallery-item').forEach(function (item, i) {
     item.addEventListener('click', function () {
       active = Array.from(galleryImages);
       index = i;
