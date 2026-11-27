@@ -2,6 +2,28 @@
   'use strict';
 
   var projects = {
+    'yvanders-nature-hills': {
+      title: 'Yvander’s Nature Hills', category: 'Next.js · Full Stack Application',
+      heading: 'A hillside retreat, from first impression to reservation.',
+      description: 'A hospitality website and booking application that pairs a nature-led visual identity with guest booking interfaces and a dedicated staff workspace.',
+      contribution: 'I designed the website and developed the Next.js application with a Supabase database. The work covers the public-facing pages, accommodation discovery and booking interfaces, guest account access, and the staff workspace shown below.',
+      solution: 'Visitors explore accommodation, choose dates, arrival times, and guest counts, and use the availability and price-checking interface. Public booking guidance explains 24-hour stays, staff-verified deposits, promo-code handling, and approval emails. A separate staff workspace brings reservation operations, reporting, and website configuration together.',
+      capabilities: ['Accommodation discovery', 'Booking & guest interfaces', 'Staff reporting & administration', 'Website & payment settings'],
+      tools: ['Next.js', 'React', 'Supabase', 'Netlify'], live: 'https://yvanders-nature-hills.netlify.app/', featuredImage: 0,
+      groups: [
+        { title: 'A considered visual experience', text: 'Forest-green branding, warm accents, large nature photography, and editorial typography establish the retreat’s character. Accommodation cards keep capacity, pricing, and the next step visible, while shared styling connects the public website and staff workspace.' },
+        { title: 'Discover, compare, and plan a stay', text: 'The public site includes accommodation listings and detail pages, category filters, date and guest inputs, arrival times in Philippines time, units or pitches, and promo-code entry. Guest account pages introduce reservations, payment uploads, and campsite updates. Camping and gathering categories are present; their available listings depend on current inventory.' },
+        { title: 'A workspace for campsite operations', text: 'The staff workspace includes a period- and accommodation-filtered reporting overview with booking value, verified collections, refunds, and outstanding balances. The workspace also exposes reservations, accommodation, website settings, payment settings, promo codes, administrators, and email/activity sections. Website settings include editable branding, images, and color roles.' },
+        { title: 'What you can explore', text: 'Explore accommodation listings, category filters, booking inputs, and the photo gallery on the live website. Guest reservations require sign-in, and staff reporting and configuration require an authorized campsite administrator account. The screenshots below give a closer look at the staff workspace without sharing private account access.' }
+      ],
+      images: [
+        ['assets/img/projects/nature-hills/home.webp', 'Homepage — nature photography, editorial typography, and the stay-search entry point'],
+        ['assets/img/projects/nature-hills/accommodations.webp', 'Accommodation cards — clear capacity, nightly pricing, and links to stay details'],
+        ['assets/img/projects/nature-hills/stay-search.webp', 'Stay discovery — dates, arrival time, guest count, and accommodation category filters'],
+        ['assets/img/projects/nature-hills/overview.webp', 'Staff overview — period filters, booking value, collections, refunds, and balances'],
+        ['assets/img/projects/nature-hills/website-settings.webp', 'Website settings — editable logo, image descriptions, and brand color roles']
+      ]
+    },
     'client-attachments': {
       title: 'Automatically Process Client Attachments', category: 'AI Workflow', caseNumber: 'Case 01',
       heading: 'From attachment to organized record',
@@ -165,32 +187,37 @@
   function gallery() {
     var images = project.images || [[project.image, project.title + ' project visual']];
     return images.map(function (image, index) {
-      return '<button class="case-study__gallery-item" type="button" data-gallery-index="' + index + '"><img src="' + asset(image[0]) + '" alt="' + image[1] + '" loading="' + (index ? 'lazy' : 'eager') + '"><span>' + image[1] + '</span></button>';
+      return '<button class="case-study__gallery-item" type="button" data-gallery-index="' + index + '" aria-label="Open image: ' + image[1] + '"><img src="' + asset(image[0]) + '" alt="' + image[1] + '" loading="' + (index ? 'lazy' : 'eager') + '"><span>' + image[1] + '</span></button>';
     }).join('');
   }
 
   document.title = project.title + ' | Florence Gutierrez';
   document.body.innerHTML = [
-    '<div class="page__bg page__bg--subtle" aria-hidden="true"></div>',
+    '<a class="skip-link" href="#project-main">Skip to content</a>',
     '<header class="header scroll-header" id="header"><nav class="nav container">',
     '<a href="../index.html#home" class="nav__logo"><img src="../assets/img/favicon.svg" alt="Florence Gutierrez" class="brand-mark brand-mark--nav"></a>',
     '<div class="nav__menu" id="nav-menu"><ul class="nav__list"><li><a href="../index.html#about" class="nav__link">About</a></li><li><a href="../index.html#services" class="nav__link">Services</a></li><li><a href="../index.html#work" class="nav__link active-link">Work</a></li><li><a href="../index.html#contact" class="nav__link">Contact</a></li></ul></div>',
-    '<a href="../index.html#contact" class="btn btn--outline nav__cta">Hire Me</a><button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu"><i class="bx bx-menu"></i></button>',
+    '<a href="../index.html#contact" class="btn btn--outline nav__cta">Let’s talk</a><button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu"><i aria-hidden="true" class="bx bx-menu"></i></button>',
     '</nav></header>',
-    '<main class="case-study">',
+    '<main class="case-study" id="project-main">',
     '<section class="case-study__hero section"><div class="container">',
-    '<a class="case-study__back" href="../index.html#work"><i class="bx bx-arrow-back"></i> All projects</a>',
-    '<div class="case-study__hero-grid"><div><span class="section__label">' + project.category + (project.caseNumber ? ' · ' + project.caseNumber : '') + '</span><h1 class="case-study__title">' + project.title + '</h1><p class="case-study__lead">' + project.description + '</p><div class="work__card-chips">' + chips(project.tools) + '</div><div class="case-study__hero-actions">' + (project.live ? '<a class="btn btn--primary" href="' + project.live + '" target="_blank" rel="noopener">' + (project.liveLabel || 'Visit live site') + ' <i class="bx bx-link-external"></i></a>' : '<span class="work__card-internal"><i class="bx bx-lock-alt"></i> Internal system</span>') + '</div></div>',
-    '<div class="case-study__hero-visual"><img src="' + asset((project.images || [[project.image]])[project.images ? (project.featuredImage || Math.min(2, project.images.length - 1)) : 0][0]) + '" alt="' + project.title + ' project preview"></div></div></div></section>',
+    '<a class="case-study__back" href="../index.html#work"><i aria-hidden="true" class="bx bx-arrow-back"></i> All projects</a>',
+    '<div class="case-study__hero-grid"><div><span class="section__label">' + project.category + (project.caseNumber ? ' · ' + project.caseNumber : '') + '</span><h1 class="case-study__title">' + project.title + '</h1><p class="case-study__lead">' + project.description + '</p><div class="work__card-chips">' + chips(project.tools) + '</div><div class="case-study__hero-actions">' + (project.live ? '<a class="btn btn--primary" href="' + project.live + '" target="_blank" rel="noopener">' + (project.liveLabel || 'Visit live site') + ' <i aria-hidden="true" class="bx bx-link-external"></i></a>' : '<span class="work__card-internal"><i aria-hidden="true" class="bx bx-lock-alt"></i> Internal system</span>') + '</div></div>',
+    '<div class="case-study__hero-visual"><img src="' + asset((project.images || [[project.image]])[project.images ? (project.featuredImage !== undefined ? project.featuredImage : Math.min(2, project.images.length - 1)) : 0][0]) + '" alt="' + project.title + ' project preview" fetchpriority="high"></div></div></div></section>',
     '<section class="case-study__details section"><div class="container case-study__details-grid">',
     '<div><span class="section__label">THE PROJECT</span><h2 class="section__title">' + (project.heading || 'Project scope and implementation') + '</h2></div>',
     '<div class="case-study__narrative"><div><h2>' + (project.contribution ? 'What I built' : 'Project scope') + '</h2><p>' + (project.contribution || project.description) + '</p></div><div><h2>How it works</h2><p>' + project.solution + '</p></div></div>',
     '</div></section>',
-    '<section class="case-study__capabilities section"><div class="container"><span class="section__label">WHAT IT SUPPORTS</span><div class="case-study__capability-grid">' + project.capabilities.map(function (item, index) { return '<div class="case-study__capability"><span>0' + (index + 1) + '</span><h3>' + item + '</h3></div>'; }).join('') + '</div></div></section>',
+    '<section class="case-study__capabilities section"><div class="container"><span class="section__label">WHAT IT SUPPORTS</span><div class="case-study__capability-grid">' + project.capabilities.map(function (item) { return '<div class="case-study__capability"><h3>' + item + '</h3></div>'; }).join('') + '</div></div></section>',
+    project.groups ? '<section class="case-study__features section"><div class="container"><span class="section__label">INSIDE THE BUILD</span><h2 class="section__title">Designed for guests. Built for operations.</h2><div class="case-study__feature-grid">' + project.groups.map(function (group) { return '<article><h3>' + group.title + '</h3><p>' + group.text + '</p></article>'; }).join('') + '</div></div></section>' : '',
     '<section class="case-study__showcase section"><div class="container"><span class="section__label">PROJECT VISUALS</span><h2 class="section__title">A closer look at the build.</h2><div class="case-study__gallery">' + gallery() + '</div></div></section>',
-    '<section class="case-study__cta section"><div class="container"><div><span class="section__label">START A PROJECT</span><h2>Have a workflow that needs a better system?</h2></div><a href="../index.html#contact" class="btn btn--primary">Let’s talk <i class="bx bx-right-arrow-alt"></i></a></div></section>',
+    '<section class="case-study__cta section"><div class="container"><div><span class="section__label">WORK TOGETHER</span><h2>Have a role or a project in mind?</h2></div><a href="../index.html#contact" class="btn btn--primary">Let’s talk</a></div></section>',
     '</main>',
     '<footer class="footer"><div class="footer__bottom container"><span class="footer__copy">© 2026 Florence Gutierrez. All rights reserved.</span><a href="../index.html#work" class="footer__link">Back to work</a></div></footer>',
-    '<div class="lightbox" id="lightbox" aria-hidden="true"><div class="lightbox__backdrop" id="lightbox-backdrop"></div><button class="lightbox__close" id="lightbox-close" aria-label="Close image viewer"><i class="bx bx-x"></i></button><button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image"><i class="bx bx-chevron-left"></i></button><div class="lightbox__content"><img class="lightbox__img" id="lightbox-img" alt=""><div class="lightbox__details"><span id="lightbox-caption"></span><span class="lightbox__counter" id="lightbox-counter"></span></div></div><button class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image"><i class="bx bx-chevron-right"></i></button></div>'
+    '<div class="lightbox" id="lightbox" aria-hidden="true"><div class="lightbox__backdrop" id="lightbox-backdrop"></div><button class="lightbox__close" id="lightbox-close" aria-label="Close image viewer"><i aria-hidden="true" class="bx bx-x"></i></button><button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image"><i aria-hidden="true" class="bx bx-chevron-left"></i></button><div class="lightbox__content"><img class="lightbox__img" id="lightbox-img" alt=""><div class="lightbox__details"><span id="lightbox-caption"></span><span class="lightbox__counter" id="lightbox-counter"></span></div></div><button class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image"><i aria-hidden="true" class="bx bx-chevron-right"></i></button></div>'
   ].join('');
+  document.querySelector('.lightbox').setAttribute('role', 'dialog');
+  document.querySelector('.lightbox').setAttribute('aria-modal', 'true');
+  document.querySelector('.lightbox').setAttribute('aria-label', 'Project image preview');
+  document.getElementById('lightbox-counter').setAttribute('aria-live', 'polite');
 }());
