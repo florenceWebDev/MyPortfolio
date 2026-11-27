@@ -112,6 +112,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .stack { background: var(--surface); }
 .stack__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
 .stack__group { padding: 1.75rem; background: white; border: 1px solid var(--border); border-radius: .75rem; }
+.stack__group--seo { grid-column: 1 / -1; }
 .stack__group-title { font-size: 1.125rem; margin-bottom: .5rem; }
 .stack__group-desc { color: var(--text-muted); font-size: .875rem; margin-bottom: 1.25rem; }
 .stack__chips { display: flex; flex-wrap: wrap; gap: .5rem; }
