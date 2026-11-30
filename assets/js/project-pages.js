@@ -2,6 +2,30 @@
   'use strict';
 
   var projects = {
+    'haven-operations-studio': {
+      title: 'Haven Operations Studio', category: 'AI Automation · Hospitality Workspace',
+      heading: 'Three workflows. Clear evidence. Human review.',
+      description: 'A local hospitality automation application that brings guest enquiries, staff knowledge, and reservation/payment checks into one workspace. Explore the working application through screenshots below.',
+      contribution: 'I developed this portfolio demonstration with Codex, combining a browser interface, a local Node.js server, deterministic workflow logic, and optional live Codex responses. Haven House, its guests, and its policies are fictional.',
+      solution: 'Guest Concierge classifies enquiries and prepares replies for review. Staff Knowledge Desk retrieves approved SOP passages and creates onboarding checklists. Operations Watch compares reservation and payment records, surfaces exceptions, and creates review tasks. Shared activity and task views make the next steps visible.',
+      capabilities: ['Guest enquiry routing & reply drafts', 'Approved SOP retrieval & onboarding', 'Reservation/payment reconciliation', 'Review tasks & activity history'],
+      tools: ['JavaScript', 'Node.js', 'HTML / CSS', 'Codex CLI'], featuredImage: 0,
+      statusLabel: 'Local application · Screenshot walkthrough',
+      featuresHeading: 'Inside the automation workspace.',
+      groups: [
+        { title: 'Guest Concierge', text: 'Rules classify enquiries, identify missing reservation or date details, and route follow-up work. Templates prepare a reply; optional live Codex refines supported normal-priority drafts. Staff review the supporting policy before simulated approval. No guest message is sent.' },
+        { title: 'Staff Knowledge Desk', text: 'Keyword search returns exact passages from approved SOPs, with document titles and version numbers. An optional Codex path generates answers using approved sources. Demo roles filter retrieval, while an onboarding checklist tracks training steps. SOP edits increment the current version and prevent approval of stale reply drafts.' },
+        { title: 'Operations Watch', text: 'Application code compares amounts in integer cents to flag missing payments, amount differences, unmatched records, and duplicate IDs. Duplicate records are quarantined from financial comparisons. CSV imports and exception exports support inspection; repeated reconciliation reuses existing tasks. Optional Codex summaries explain the results while calculations stay in code.' },
+        { title: 'A working local demonstration', text: 'The application runs on a local Node.js server and persists workspace records in a JSON file. Offline workflows use rules, keyword retrieval, and templates; live Codex responses are explicitly requested and require review. There are no connected booking or payment platforms, automatic message delivery, or background scheduling. Role selection demonstrates filtering, rather than production authentication. Screenshots show the captured workspace: its corrected payment records have no current exceptions, while the task view retains earlier review history.' }
+      ],
+      images: [
+        ['assets/img/projects/haven/overview.jpg', 'Workspace overview — three hospitality workflows, approved SOPs, and review-task counts'],
+        ['assets/img/projects/haven/concierge.jpg', 'Guest Concierge — enquiry routing, missing dates, and a reviewed Codex reply; approval is simulated'],
+        ['assets/img/projects/haven/knowledge.jpg', 'Knowledge Desk — refund-policy search with exact approved passages and source versions'],
+        ['assets/img/projects/haven/operations.jpg', 'Operations Watch — corrected sample records reconcile with zero current exceptions'],
+        ['assets/img/projects/haven/activity.jpg', 'Activity & tasks — retained review tasks from earlier exceptions and a guest follow-up']
+      ]
+    },
     'yvanders-nature-hills': {
       title: 'Yvander’s Nature Hills', category: 'Next.js · Full Stack Application',
       heading: 'A hillside retreat, from first impression to reservation.',
@@ -202,14 +226,14 @@
     '<main class="project-detail" id="project-main">',
     '<section class="project-detail__hero section"><div class="container">',
     '<a class="project-detail__back" href="../index.html#work"><i aria-hidden="true" class="bx bx-arrow-back"></i> All projects</a>',
-    '<div class="project-detail__hero-grid"><div><span class="section__label">' + project.category + '</span><h1 class="project-detail__title">' + project.title + '</h1><p class="project-detail__lead">' + project.description + '</p><div class="work__card-chips">' + chips(project.tools) + '</div><div class="project-detail__hero-actions">' + (project.live ? '<a class="btn btn--primary" href="' + project.live + '" target="_blank" rel="noopener">' + (project.liveLabel || 'Visit live site') + ' <i aria-hidden="true" class="bx bx-link-external"></i></a>' : '<span class="work__card-internal"><i aria-hidden="true" class="bx bx-lock-alt"></i> Internal system</span>') + '</div></div>',
+    '<div class="project-detail__hero-grid"><div><span class="section__label">' + project.category + '</span><h1 class="project-detail__title">' + project.title + '</h1><p class="project-detail__lead">' + project.description + '</p><div class="work__card-chips">' + chips(project.tools) + '</div><div class="project-detail__hero-actions">' + (project.live ? '<a class="btn btn--primary" href="' + project.live + '" target="_blank" rel="noopener">' + (project.liveLabel || 'Visit live site') + ' <i aria-hidden="true" class="bx bx-link-external"></i></a>' : '<span class="work__card-internal"><i aria-hidden="true" class="bx bx-lock-alt"></i> ' + (project.statusLabel || 'Internal system') + '</span>') + '</div></div>',
     '<div class="project-detail__hero-visual"><img src="' + asset((project.images || [[project.image]])[project.images ? (project.featuredImage !== undefined ? project.featuredImage : Math.min(2, project.images.length - 1)) : 0][0]) + '" alt="' + project.title + ' project preview" fetchpriority="high"></div></div></div></section>',
     '<section class="project-detail__details section"><div class="container project-detail__details-grid">',
     '<div><span class="section__label">THE PROJECT</span><h2 class="section__title">' + (project.heading || 'Project scope and implementation') + '</h2></div>',
     '<div class="project-detail__narrative"><div><h2>' + (project.contribution ? 'What I built' : 'Project scope') + '</h2><p>' + (project.contribution || project.description) + '</p></div><div><h2>How it works</h2><p>' + project.solution + '</p></div></div>',
     '</div></section>',
     '<section class="project-detail__capabilities section"><div class="container"><span class="section__label">WHAT IT SUPPORTS</span><div class="project-detail__capability-grid">' + project.capabilities.map(function (item) { return '<div class="project-detail__capability"><h3>' + item + '</h3></div>'; }).join('') + '</div></div></section>',
-    project.groups ? '<section class="project-detail__features section"><div class="container"><span class="section__label">INSIDE THE BUILD</span><h2 class="section__title">Designed for guests. Built for operations.</h2><div class="project-detail__feature-grid">' + project.groups.map(function (group) { return '<article><h3>' + group.title + '</h3><p>' + group.text + '</p></article>'; }).join('') + '</div></div></section>' : '',
+    project.groups ? '<section class="project-detail__features section"><div class="container"><span class="section__label">INSIDE THE BUILD</span><h2 class="section__title">' + (project.featuresHeading || 'Designed for guests. Built for operations.') + '</h2><div class="project-detail__feature-grid">' + project.groups.map(function (group) { return '<article><h3>' + group.title + '</h3><p>' + group.text + '</p></article>'; }).join('') + '</div></div></section>' : '',
     '<section class="project-detail__showcase section"><div class="container"><span class="section__label">PROJECT VISUALS</span><h2 class="section__title">A closer look at the build.</h2><div class="project-detail__gallery">' + gallery() + '</div></div></section>',
     '<section class="project-detail__cta section"><div class="container"><div><span class="section__label">WORK TOGETHER</span><h2>Have a role or a project in mind?</h2></div><a href="../index.html#contact" class="btn btn--primary">Let’s talk</a></div></section>',
     '</main>',

@@ -103,6 +103,7 @@
   reducedMotion.addEventListener('change', observeEntrances);
 
   var routes = {
+    'Haven Operations Studio': 'haven-operations-studio',
     'Yvander’s Nature Hills': 'yvanders-nature-hills',
     'Automatically Process Client Attachments': 'client-attachments',
     'Automatically Qualify and Follow Up With Leads': 'lead-follow-up',
