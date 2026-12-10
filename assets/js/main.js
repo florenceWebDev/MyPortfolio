@@ -29,8 +29,6 @@
     if (!menu || !toggle) return;
     menu.classList.toggle('nav--open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    var icon = toggle.querySelector('i');
-    if (icon) icon.className = open ? 'bx bx-x' : 'bx bx-menu';
   }
   if (menu && toggle) {
     toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
@@ -95,7 +93,10 @@
         entranceObserver.unobserve(entry.target);
       });
     }, { threshold: 0.08 });
-    document.querySelectorAll('.section__title, .services__card, .stack__group, .experience__item, .work__card').forEach(function (element) {
+    var targets = '.section__title, .about__trait, .services__card, .stack__group, .experience__item, .work__card, ' +
+      '.contact__headline, .contact__email-panel, .project-detail__narrative > div, .project-detail__capability-grid, ' +
+      '.project-detail__feature-grid > article, .project-detail__gallery-item, .project-detail__cta h2';
+    document.querySelectorAll(targets).forEach(function (element) {
       if (!element.classList.contains('reveal-enter')) entranceObserver.observe(element);
     });
   }
